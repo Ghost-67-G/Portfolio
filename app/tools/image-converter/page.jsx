@@ -64,7 +64,7 @@ const ImageConverter = () => {
                 </button>
                 {convertedImage && (
                     <div className='text-center'>
-                        <h4 className="text-lg font-semibold mb-2">Converted Image:</h4>
+                        <h4 className="text-lg font-medium mb-2">Converted Image:</h4>
                         <img src={convertedImage} alt="Converted" className="max-w-xs mx-auto rounded mb-2" />
                         <a 
                             href={convertedImage} 

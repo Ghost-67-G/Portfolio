@@ -15,7 +15,7 @@ const MarkdownEditor = () => {
                     placeholder="Write your markdown here"
                     className="w-full h-52 bg-paper text-ink border border-line rounded p-2 mb-4"
                 />
-                <h4 className="text-lg font-semibold mb-2">Preview:</h4>
+                <h4 className="text-lg font-medium mb-2">Preview:</h4>
                 <div className="bg-paper p-4 rounded border border-line">
                     {/* This div has no Tailwind styles for markdown */}
                     <div>

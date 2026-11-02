@@ -12,20 +12,19 @@ function HeroSection({ personalData }) {
         {/* One h1 holding both lines, so the page's main heading names the role
             and location ("full stack developer in Faisalabad, Pakistan"). */}
         <h1>
-          <span className="rise block text-[15px] text-ink-2" style={{ "--i": 0 }}>
+          <span className="block text-[15px] text-ink-2">
             {personalData.name}, full stack developer in Faisalabad, Pakistan
           </span>{" "}
           <span
-            className="rise mt-5 block max-w-[19ch] text-[2.375rem] font-medium leading-[1.08] tracking-[-0.025em] sm:text-5xl md:text-[3.5rem]"
-            style={{ "--i": 1 }}
+            className="mt-5 block max-w-[19ch] text-[2.375rem] font-medium leading-[1.08] tracking-[-0.025em] sm:text-5xl md:text-[3.5rem]"
           >
             {personalData.headline}
           </span>
         </h1>
-        <p className="rise mt-6 max-w-[54ch] text-lg leading-relaxed text-ink-2" style={{ "--i": 2 }}>
+        <p className="mt-6 max-w-[54ch] text-lg leading-relaxed text-ink-2">
           {personalData.intro}
         </p>
-        <div className="rise mt-9 flex flex-wrap items-center gap-3" style={{ "--i": 3 }}>
+        <div className="mt-9 flex flex-wrap items-center gap-3">
           <a href={`mailto:${personalData.email}`} className="btn btn-primary">
             Email me
           </a>
@@ -43,7 +42,7 @@ function HeroSection({ personalData }) {
         </div>
       </div>
 
-      <aside className="rise flex items-start gap-5 md:col-span-4 md:block" style={{ "--i": 4 }}>
+      <aside className="rise flex items-start gap-5 md:col-span-4 md:block">
         <Image
           src={personalData.profile}
           alt={`${personalData.name}, full stack developer in Faisalabad, Pakistan`}

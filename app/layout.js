@@ -1,4 +1,3 @@
-import { GoogleTagManager } from "@next/third-parties/google";
 import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import Script from "next/script";
 import { personalData, siteUrl } from "@/utils/data/personal-data";
@@ -8,17 +7,25 @@ import "./css/globals.scss";
 
 const sans = IBM_Plex_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500"],
   variable: "--font-sans",
   display: "swap",
 });
 
+// Mono only appears below the fold, so it isn't preloaded and doesn't compete
+// with the hero for bandwidth on slow connections.
 const mono = IBM_Plex_Mono({
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["400"],
   variable: "--font-mono",
   display: "swap",
+  preload: false,
 });
+
+// NEXT_PUBLIC_GTM holds a GA4 measurement ID (G-…) or a Tag Manager container
+// ID (GTM-…). Either way it loads after the page has finished loading.
+const gaId = process.env.NEXT_PUBLIC_GTM;
+const isTagManager = gaId?.startsWith("GTM-");
 
 const title = `${personalData.name} · Full Stack Developer in Faisalabad, Pakistan`;
 const description =
@@ -85,18 +92,36 @@ export const viewport = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${sans.variable} ${mono.variable}`}>
-      {process.env.NEXT_PUBLIC_GTM && <GoogleTagManager gtmId={process.env.NEXT_PUBLIC_GTM} />}
       <body className="flex min-h-screen flex-col font-sans">
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
+        {/* Analytics loads with lazyOnload: after the page has finished loading,
+            so it never competes with the page's own CSS, fonts and images. */}
+        {gaId && (
+          <>
+            <Script
+              src={
+                isTagManager
+                  ? `https://www.googletagmanager.com/gtm.js?id=${gaId}`
+                  : `https://www.googletagmanager.com/gtag/js?id=${gaId}`
+              }
+              strategy="lazyOnload"
+            />
+            <Script id="google-analytics" strategy="lazyOnload">
+              {isTagManager
+                ? `window.dataLayer=window.dataLayer||[];window.dataLayer.push({"gtm.start":Date.now(),event:"gtm.js"});`
+                : `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","${gaId}");`}
+            </Script>
+          </>
+        )}
         {/* Umami analytics (cookie-free). data-domains limits tracking to the live
             site, so local dev and Netlify preview deploys aren't counted. */}
         <Script
           src="https://analytics.open-domains.com/script.js"
           data-website-id="b9c0f3c0-9ca5-4557-a41a-fe1bf2e89868"
           data-domains="ayan.is-a.dev"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
       </body>
     </html>
