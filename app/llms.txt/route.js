@@ -28,7 +28,11 @@ export function GET() {
     ...services.map((service) => `- ${service.title}: ${service.description}`),
     "",
     "## Selected work",
-    ...caseStudies.map((study) => `- ${study.name} (${study.kind}): ${study.summary} Stack: ${study.stack.join(", ")}.`),
+    ...caseStudies.map(
+      (study) =>
+        `- ${study.name} (${study.kind}): ${study.summary} Stack: ${study.stack.join(", ")}.` +
+        (study.links ? ` Links: ${study.links.map((link) => `[${link.label}](${link.href})`).join(", ")}.` : "")
+    ),
     "",
     "## Experience",
     ...experiences.flatMap((job) => [

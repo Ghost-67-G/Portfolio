@@ -24,6 +24,7 @@ export const skillGroups = [
       "REST API design",
       "Microservices",
       "WebSockets / Socket.io",
+      "BullMQ background jobs",
       "JWT auth",
       "RBAC",
       "Stripe payments",
@@ -52,6 +53,7 @@ export const skillGroups = [
       "Prisma ORM",
       "Supabase",
       "Redis caching",
+      "Meilisearch",
       "Firebase (Auth, Firestore, Realtime DB, Storage, Cloud Messaging)",
       "Schema design",
       "Indexing",
@@ -69,6 +71,7 @@ export const skillGroups = [
       "GCP (Cloud SQL, Cloud Run, Load Balancing)",
       "Firebase / Identity Platform",
       "Dokploy",
+      "Coolify (self-hosted PaaS)",
       "Oracle Cloud",
       "Linux server administration (Ubuntu)",
       "Expo Application Services (EAS)",
@@ -88,7 +91,7 @@ export const skillGroups = [
   {
     name: "Architecture",
     items: [
-      "Offline-first & LAN-based systems",
+      "Offline-first desktop apps (Electron + local database)",
       "Multi-tenant / multi-workspace SaaS",
       "Billing & usage reconciliation",
       "Legacy PHP → MERN migration",

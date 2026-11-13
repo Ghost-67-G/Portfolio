@@ -1,24 +1,70 @@
 // `flow` drives the small system diagram on each case study. `via` labels the
 // connector leading into a step, and `planned` draws the step dashed.
+// `links` render under the stack line (live site first, then code), and `demo`
+// lists shared logins for the live site (seeded accounts, safe to publish).
 export const caseStudies = [
   {
-    id: "pharmacy-pos",
-    name: "Pharmacy point of sale",
-    kind: "In development",
+    id: "inventory-platform",
+    name: "Inventory management platform",
+    kind: "Live",
     active: true,
     summary:
-      "An offline-first POS for pharmacies. Everything runs on the shop's own network, so a dropped internet connection doesn't stop sales. The cloud is an add-on, not a dependency.",
+      "A multi-tenant inventory system for businesses that run several warehouses. Each organisation's data is isolated, stock changes show up in every open tab in real time, and slow work like CSV imports and alert checks runs in background queues.",
     flow: [
-      { title: "Counter PCs", detail: "Electron thin clients" },
-      { title: "Shop server", detail: "Node.js + PostgreSQL", via: "LAN" },
-      { title: "Owner dashboard", detail: "Cloud", via: "Phase 2", planned: true },
+      { title: "React app", detail: "Live updates" },
+      { title: "Express API", detail: "TypeScript", via: "REST/WS" },
+      { title: "BullMQ workers", detail: "Alerts, imports, stats", via: "Redis" },
+      { title: "MongoDB", detail: "Replica set" },
+    ],
+    caption: "Meilisearch handles product search. The whole stack runs as one Docker Compose app on self-hosted Coolify.",
+    points: [
+      "Load-tested in production with 1,000,000 products and about 2 million stock rows; the product list, dashboard and alerts stay under 50 ms of server time",
+      "Stock movements and purchase-order receiving run in MongoDB transactions, so stock is never left half-updated",
+      "Owner, manager, staff and viewer roles, an audit log of every change, and CSV import with live progress",
+    ],
+    stack: ["React 19", "TypeScript", "Node.js", "Express", "MongoDB", "Redis", "BullMQ", "Meilisearch", "Socket.IO", "Coolify"],
+    links: [
+      { label: "Live site", href: "https://invm.codingstack.site" },
+      { label: "Code", href: "https://github.com/Ghost-67-G/inventory-system" },
+    ],
+    demo: [
+      { role: "Owner", email: "owner@apex.dev", password: "Password123" },
+      { role: "Manager", email: "manager@apex.dev", password: "Password123" },
+      { role: "Staff", email: "staff@apex.dev", password: "Password123" },
+      { role: "Viewer", email: "viewer@apex.dev", password: "Password123" },
+    ],
+  },
+  {
+    id: "restaurant-management",
+    name: "Restaurant management system",
+    kind: "Live",
+    active: true,
+    summary:
+      "A POS and back office for restaurants. Cashiers take dine-in, takeaway and delivery orders, the kitchen works from its own screen, and each dish's recipe takes its ingredients out of stock once it's ready.",
+    flow: [
+      { title: "POS", detail: "Cashier" },
+      { title: "Kitchen screen", detail: "Prepares orders", via: "Order" },
+      { title: "Stock", detail: "Recipe deduction", via: "Ready" },
+      { title: "Invoice", detail: "Order snapshot", via: "Paid" },
     ],
     points: [
-      "A single installer sets up Node.js and PostgreSQL on the shop's server",
-      "Counter machines run Electron thin clients over the local network",
-      "Phase 2 adds a cloud dashboard so the owner can follow the shop remotely",
+      "Event-driven order flow: each status change fires an event, and handlers deduct ingredients, write the stock ledger and create the invoice",
+      "Ingredient stock with low-stock alerts, waste tracking (expired, burnt, spoiled) and a full movement ledger",
+      "Orders keep price and tax snapshots, so past invoices don't change when the menu or tax rate does",
+      "Also packaged as an offline Electron desktop app that runs the same backend against a local MongoDB",
     ],
-    stack: ["Node.js", "PostgreSQL", "Electron"],
+    stack: ["React 19", "Vite", "Zustand", "React Query", "Node.js", "Express", "MongoDB", "Electron", "Coolify"],
+    links: [
+      { label: "Live site", href: "https://restaurant.codingstack.site" },
+      { label: "Frontend code", href: "https://github.com/Ghost-67-G/restaurant-MS-frontend/tree/restaurant" },
+      { label: "Backend code", href: "https://github.com/Ghost-67-G/restaurant-MS-backend/tree/restaurant" },
+      { label: "Desktop app", href: "https://github.com/Ghost-67-G/rms-desktop" },
+    ],
+    demo: [
+      { role: "Owner", email: "owner@rms.local", password: "Owner123" },
+      { role: "Cashier", email: "cashier@rms.local", password: "Cashier123" },
+      { role: "Kitchen", email: "kitchen@rms.local", password: "Kitchen123" },
+    ],
   },
   {
     id: "ai-assistant",

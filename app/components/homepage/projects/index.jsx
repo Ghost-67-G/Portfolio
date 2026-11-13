@@ -30,6 +30,38 @@ function Projects({ caseStudies, openSource }) {
               </ul>
             )}
             <p className="mt-6 font-mono text-[13px] text-ink-3">{study.stack.join(" · ")}</p>
+            {study.links && (
+              <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+                {study.links.map((link) => (
+                  <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className="link">
+                    {link.label}
+                  </a>
+                ))}
+              </p>
+            )}
+            {study.demo && (
+              <div className="mt-6 max-w-md overflow-x-auto rounded-md border border-line px-4 py-3">
+                <table className="w-full text-left font-mono text-[13px]">
+                  <caption className="pb-2 text-left font-sans text-sm font-medium">
+                    Demo logins
+                    <span className="block text-[13px] font-normal text-ink-3">
+                      Shared accounts. Please leave the passwords as they are.
+                    </span>
+                  </caption>
+                  <tbody>
+                    {study.demo.map((login) => (
+                      <tr key={login.email}>
+                        <th scope="row" className="py-0.5 pr-4 font-sans font-normal text-ink-3">
+                          {login.role}
+                        </th>
+                        <td className="select-all py-0.5 pr-4 text-ink-2">{login.email}</td>
+                        <td className="select-all py-0.5 text-ink-2">{login.password}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
           </article>
         ))}
 
