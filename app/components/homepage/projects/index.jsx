@@ -1,9 +1,10 @@
+import Image from "next/image";
 import Section from "../section";
 import Flow from "./flow";
 
-function Projects({ caseStudies, openSource }) {
+function Projects({ caseStudies, demoSites, openSource }) {
   return (
-    <Section id="work" title="Selected work" description="Recent builds, internal tools and scoping work.">
+    <Section id="work" title="Selected work" description="Recent builds, demo websites, internal tools and scoping work.">
       <div className="divide-y divide-line">
         {caseStudies.map((study) => (
           <article key={study.id} aria-labelledby={`${study.id}-title`} className="py-12 first:pt-0">
@@ -64,6 +65,46 @@ function Projects({ caseStudies, openSource }) {
             )}
           </article>
         ))}
+
+        <div className="py-12">
+          <h3 className="text-lg font-medium">Demo websites</h3>
+          <p className="mt-1 max-w-[62ch] text-[15px] text-ink-2">
+            Sites for made-up local businesses, built to show trade owners what a fast, modern website looks like. The
+            names, reviews and phone numbers on them are placeholders.
+          </p>
+          <ul className="mt-8 grid gap-x-8 gap-y-12 sm:grid-cols-2">
+            {demoSites.map((site) => (
+              <li key={site.id}>
+                {/* The image repeats the "Live site" link, so it stays out of the tab order. */}
+                <a href={site.links[0].href} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true">
+                  <Image
+                    src={site.image}
+                    alt=""
+                    width={1200}
+                    height={630}
+                    sizes="(min-width: 768px) 20rem, (min-width: 640px) 45vw, 100vw"
+                    className="h-auto w-full rounded-md border border-line bg-line"
+                  />
+                </a>
+                <h4 className="mt-4 font-medium">{site.name}</h4>
+                <p className="text-sm text-ink-3">{site.business}</p>
+                <p className="mt-3 text-[15px] text-ink-2">{site.summary}</p>
+                <p className="mt-4 text-sm text-ink-2">{site.score}</p>
+                <p className="mt-2 font-mono text-[13px] text-ink-3">
+                  {/* Non-breaking spaces keep names like "Tailwind CSS v4" on one line. */}
+                  {site.stack.map((tech) => tech.replace(/ /g, " ")).join(" · ")}
+                </p>
+                <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+                  {site.links.map((link) => (
+                    <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className="link">
+                      {link.label}
+                    </a>
+                  ))}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
 
         <div className="pt-12">
           <h3 className="text-lg font-medium">Open source</h3>

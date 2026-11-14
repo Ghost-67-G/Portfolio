@@ -2,7 +2,7 @@ import { educations } from "@/utils/data/educations";
 import { experiences } from "@/utils/data/experience";
 import { faqs } from "@/utils/data/faq";
 import { personalData } from "@/utils/data/personal-data";
-import { caseStudies, openSource } from "@/utils/data/projects-data";
+import { caseStudies, demoSites, openSource } from "@/utils/data/projects-data";
 import { services } from "@/utils/data/services";
 import { skillGroups } from "@/utils/data/skills";
 import { homeJsonLd, serializeJsonLd } from "@/utils/structured-data";
@@ -25,7 +25,7 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(homeJsonLd()) }} />
       <HeroSection personalData={personalData} />
       <Services services={services} />
-      <Projects caseStudies={caseStudies} openSource={openSource} />
+      <Projects caseStudies={caseStudies} demoSites={demoSites} openSource={openSource} />
       <Experience experiences={experiences} />
       <Skills skillGroups={skillGroups} />
       <Education educations={educations} />

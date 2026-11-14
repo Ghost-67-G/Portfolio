@@ -112,6 +112,40 @@ export const caseStudies = [
   },
 ];
 
+// Marketing sites for made-up local businesses, built to show trade owners what
+// a fast site looks like. Keep saying they're fictional: the names, reviews and
+// phone numbers on them are placeholders, not clients.
+export const demoSites = [
+  {
+    id: "desert-air",
+    name: "Desert Air",
+    business: "Fictional HVAC and plumbing company, Phoenix",
+    image: "/work/desert-air-hvac.jpg",
+    summary:
+      "Five pages for a home-service company: emergency banner, services, service areas by ZIP code, reviews, FAQ and a quote form. Every page is prerendered to static HTML, and only the mobile menu and the quote form load React.",
+    score: "Lighthouse 100 for accessibility, best practices and SEO; performance 100 on a production build",
+    stack: ["React 19", "TypeScript", "Vite", "Tailwind CSS v4", "Coolify"],
+    links: [
+      { label: "Live site", href: "https://desertairphx.codingstack.site" },
+      { label: "Code", href: "https://github.com/Ghost-67-G/desert-air-hvac" },
+    ],
+  },
+  {
+    id: "summit-roofing",
+    name: "Summit Roofing Co.",
+    business: "Fictional roofing contractor, Charlotte",
+    image: "/work/summit-roofing.jpg",
+    summary:
+      "Six pages for a roofing contractor, with a free-inspection form, a monthly payment estimator and a filterable project gallery. The mobile menu is a native popover with no JavaScript, and each interactive part loads only when it's needed.",
+    score: "Lighthouse 100 for accessibility, best practices and SEO; performance 99–100 on a production build",
+    stack: ["React 19", "TypeScript", "Vite", "Tailwind CSS v4", "Coolify"],
+    links: [
+      { label: "Live site", href: "https://summitroofingclt.codingstack.site" },
+      { label: "Code", href: "https://github.com/Ghost-67-G/summit-roofing" },
+    ],
+  },
+];
+
 export const openSource = [
   {
     name: "React Boilerplate",

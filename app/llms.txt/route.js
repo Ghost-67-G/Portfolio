@@ -2,7 +2,7 @@ import { educations } from "@/utils/data/educations";
 import { experiences } from "@/utils/data/experience";
 import { faqs } from "@/utils/data/faq";
 import { personalData, siteUrl } from "@/utils/data/personal-data";
-import { caseStudies } from "@/utils/data/projects-data";
+import { caseStudies, demoSites } from "@/utils/data/projects-data";
 import { services } from "@/utils/data/services";
 import { skillGroups } from "@/utils/data/skills";
 
@@ -32,6 +32,15 @@ export function GET() {
       (study) =>
         `- ${study.name} (${study.kind}): ${study.summary} Stack: ${study.stack.join(", ")}.` +
         (study.links ? ` Links: ${study.links.map((link) => `[${link.label}](${link.href})`).join(", ")}.` : "")
+    ),
+    "",
+    "## Demo websites",
+    "Marketing sites for fictional local businesses, built to show trade owners what a fast website looks like. Names, reviews and phone numbers on them are placeholders.",
+    ...demoSites.map(
+      (site) =>
+        `- ${site.name} (${site.business}): ${site.summary} ${site.score}. Stack: ${site.stack.join(", ")}. Links: ${site.links
+          .map((link) => `[${link.label}](${link.href})`)
+          .join(", ")}.`
     ),
     "",
     "## Experience",
