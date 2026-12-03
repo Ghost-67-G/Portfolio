@@ -8,6 +8,9 @@ import { skillGroups } from "@/utils/data/skills";
 
 export const dynamic = "force-static";
 
+// Links to pages on this site are stored as paths; the text file needs full URLs.
+const absolute = (href) => (href.startsWith("/") ? `${siteUrl}${href}` : href);
+
 // Plain-text profile for AI assistants and answer engines (llmstxt.org format),
 // built from the same data as the homepage so the two never disagree.
 export function GET() {
@@ -31,7 +34,9 @@ export function GET() {
     ...caseStudies.map(
       (study) =>
         `- ${study.name} (${study.kind}): ${study.summary} Stack: ${study.stack.join(", ")}.` +
-        (study.links ? ` Links: ${study.links.map((link) => `[${link.label}](${link.href})`).join(", ")}.` : "")
+        (study.links
+          ? ` Links: ${study.links.map((link) => `[${link.label}](${absolute(link.href)})`).join(", ")}.`
+          : "")
     ),
     "",
     "## Demo websites",

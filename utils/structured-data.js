@@ -133,6 +133,46 @@ export function homeJsonLd() {
   };
 }
 
+// Schema.org graph for a project page: the page, its videos (so they can show
+// up in video search), and a breadcrumb back to the homepage. The person and
+// website it points to are defined in the homepage graph.
+export function projectJsonLd({ path, name, headline, videos }) {
+  const url = `${siteUrl}${path}`;
+  const videoObjects = Object.values(videos).map((video) => ({
+    "@type": "VideoObject",
+    name: video.title,
+    description: video.description,
+    thumbnailUrl: `${siteUrl}${video.poster}`,
+    contentUrl: `${siteUrl}${video.src}`,
+    uploadDate: video.uploadDate,
+    duration: `PT${Math.floor(video.seconds / 60)}M${video.seconds % 60}S`,
+    inLanguage: "en",
+  }));
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": url,
+        url,
+        name: `${name}: ${headline}`,
+        isPartOf: { "@id": id("website") },
+        author: { "@id": id("person") },
+        primaryImageOfPage: { "@type": "ImageObject", url: videoObjects[0].thumbnailUrl },
+        video: videoObjects,
+        breadcrumb: {
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+            { "@type": "ListItem", position: 2, name, item: url },
+          ],
+        },
+      },
+    ],
+  };
+}
+
 // JSON inside a <script> tag must not contain "</script>"; escaping "<" covers it.
 export function serializeJsonLd(data) {
   return JSON.stringify(data).replace(/</g, "\\u003c");

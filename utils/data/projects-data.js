@@ -1,38 +1,33 @@
-// `flow` drives the small system diagram on each case study. `via` labels the
-// connector leading into a step, and `planned` draws the step dashed.
-// `links` render under the stack line (live site first, then code), and `demo`
-// lists shared logins for the live site (seeded accounts, safe to publish).
+import { stowcell } from "./stowcell";
+
+// `flow` drives the small system diagram on each case study; a study with a
+// `video` shows that instead. In `flow`, `via` labels the connector leading into
+// a step, and `planned` draws the step dashed.
+// `links` render under the stack line (live site first, then code; paths that
+// start with "/" are pages on this site), and `demo` lists shared logins for the
+// live site (seeded accounts, safe to publish). `demoNote` replaces the default
+// line under the logins.
 export const caseStudies = [
   {
-    id: "inventory-platform",
-    name: "Inventory management platform",
+    id: "stowcell",
+    name: stowcell.name,
     kind: "Live",
     active: true,
     summary:
-      "A multi-tenant inventory system for businesses that run several warehouses. Each organisation's data is isolated, stock changes show up in every open tab in real time, and slow work like CSV imports and alert checks runs in background queues.",
-    flow: [
-      { title: "React app", detail: "Live updates" },
-      { title: "Express API", detail: "TypeScript", via: "REST/WS" },
-      { title: "BullMQ workers", detail: "Alerts, imports, stats", via: "Redis" },
-      { title: "MongoDB", detail: "Replica set" },
-    ],
-    caption: "Meilisearch handles product search. The whole stack runs as one Docker Compose app on self-hosted Coolify.",
+      "Inventory and point-of-sale software for shops with several branches and a warehouse. A multi-tenant SaaS that runs a small retail or wholesale business end to end: stock across locations, transfers between them, a POS with customer credit and cash shifts, purchase orders and reports.",
+    video: stowcell.videos.overview,
     points: [
-      "Load-tested in production with 1,000,000 products and about 2 million stock rows; the product list, dashboard and alerts stay under 50 ms of server time",
-      "Stock movements and purchase-order receiving run in MongoDB transactions, so stock is never left half-updated",
-      "Owner, manager, staff and viewer roles, an audit log of every change, and CSV import with live progress",
+      "Tested against a shop with about 1 million products and 2 million stock records: stock search went from about 7 seconds to 5 ms, and the value-by-location report from 34 seconds to about 5",
+      "Every multi-line stock change (sale, return, transfer, quick update) runs in one MongoDB transaction, and requests carry client IDs, so a retry never doubles a sale",
+      "Five roles, with staff and cashiers limited to their own branches on the server, and 300+ backend tests in CI",
     ],
-    stack: ["React 19", "TypeScript", "Node.js", "Express", "MongoDB", "Redis", "BullMQ", "Meilisearch", "Socket.IO", "Coolify"],
+    stack: ["React 19", "TypeScript", "Node.js", "Express", "MongoDB", "Redis", "BullMQ", "Meilisearch", "Socket.IO", "Docker"],
     links: [
-      { label: "Live site", href: "https://invm.codingstack.site" },
-      { label: "Code", href: "https://github.com/Ghost-67-G/inventory-system" },
+      { label: "Live demo", href: stowcell.loginUrl },
+      { label: "Project page and full tour", href: stowcell.path },
     ],
-    demo: [
-      { role: "Owner", email: "owner@apex.dev", password: "Password123" },
-      { role: "Manager", email: "manager@apex.dev", password: "Password123" },
-      { role: "Staff", email: "staff@apex.dev", password: "Password123" },
-      { role: "Viewer", email: "viewer@apex.dev", password: "Password123" },
-    ],
+    demo: [{ role: "Owner", email: stowcell.demo.logins[0].email, password: stowcell.demo.password }],
+    demoNote: "A shared demo shop. Logins for the other four roles are on the project page.",
   },
   {
     id: "restaurant-management",

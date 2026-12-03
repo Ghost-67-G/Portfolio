@@ -1,4 +1,6 @@
 import Image from "next/image";
+import Link from "next/link";
+import VideoPlayer from "../../helper/video-player";
 import Section from "../section";
 import Flow from "./flow";
 
@@ -20,7 +22,11 @@ function Projects({ caseStudies, demoSites, openSource }) {
             <p className="mt-3 max-w-[62ch] text-ink-2">{study.summary}</p>
 
             <div className="mt-7">
-              <Flow steps={study.flow} caption={study.caption} />
+              {study.video ? (
+                <VideoPlayer video={study.video} sizes="(min-width: 1216px) 47rem, (min-width: 768px) 64vw, 100vw" />
+              ) : (
+                <Flow steps={study.flow} caption={study.caption} />
+              )}
             </div>
 
             {study.points && (
@@ -33,20 +39,26 @@ function Projects({ caseStudies, demoSites, openSource }) {
             <p className="mt-6 font-mono text-[13px] text-ink-3">{study.stack.join(" · ")}</p>
             {study.links && (
               <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
-                {study.links.map((link) => (
-                  <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className="link">
-                    {link.label}
-                  </a>
-                ))}
+                {study.links.map((link) =>
+                  link.href.startsWith("/") ? (
+                    <Link key={link.href} href={link.href} className="link">
+                      {link.label}
+                    </Link>
+                  ) : (
+                    <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className="link">
+                      {link.label}
+                    </a>
+                  )
+                )}
               </p>
             )}
             {study.demo && (
               <div className="mt-6 max-w-md overflow-x-auto rounded-md border border-line px-4 py-3">
                 <table className="w-full text-left font-mono text-[13px]">
                   <caption className="pb-2 text-left font-sans text-sm font-medium">
-                    Demo logins
+                    {study.demo.length > 1 ? "Demo logins" : "Demo login"}
                     <span className="block text-[13px] font-normal text-ink-3">
-                      Shared accounts. Please leave the passwords as they are.
+                      {study.demoNote ?? "Shared accounts. Please leave the passwords as they are."}
                     </span>
                   </caption>
                   <tbody>
